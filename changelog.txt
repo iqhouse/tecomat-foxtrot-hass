@@ -1,5 +1,12 @@
 CHANGELOG - Tecomat Foxtrot Integration
 
+v1.2.2 (2026-11-29)
+- PRIDANÉ: Sekvenčné spracovanie polohy a náklonu v bloku fbHASS_iJalousie. Náklon prijatý počas polohovania sa uloží a vykoná po dokončení pohybu a ochrannej pauze. Pri viacerých zmenách sa použije posledný detegovaný cieľ náklonu.
+- OPRAVENÉ: Súčasný príkaz na referenčný dojazd a náklon sa spracuje postupne. Podporované je aj odklopenie lamiel po dojazde do dolnej polohy 0 %.
+- ZMENA: STOP, fyzický zásah a blokovanie zrušia čakajúci náklon. Verejné rozhranie bloku a pôvodné motorové riadenie zostávajú zachované.
+
+Sekvenčné ovládanie vyžaduje aktualizovaný blok fbHASS_iJalousie v PLC. Detekcia cieľových príkazov zostáva založená na zmene hodnoty; opakovaný zápis rovnakej hodnoty nemusí byť rozpoznaný ako nový príkaz.
+
 v1.2.1 (2026-11-28)
 -------------------
 - PRIDANÉ: Automatické teplotné senzory pre entity climate. Pre každý termostat sa vytvorí samostatný senzor nameranej teploty miestnosti, predvolene deaktivovaný v registri entít.

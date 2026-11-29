@@ -238,6 +238,8 @@ class TecomatClimateTemperatureSensor(SensorEntity):
         self._attr_native_value = initial_temperature
         self._attr_available = self._has_valid_value
 
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
         self._client.register_value_entity(self._value_var, self._on_diff_value)
         self._client.register_connection_callback(self._on_connection_change)
 

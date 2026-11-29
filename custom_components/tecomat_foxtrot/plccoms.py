@@ -120,7 +120,10 @@ class PLCComSClient:
 
     def _notify_connection(self, connected: bool) -> None:
         for callback in tuple(self._connection_callbacks):
-            callback(connected)
+            try:
+                callback(connected)
+            except Exception:
+                _LOGGER.exception("Connection callback failed: %r", callback)
 
     def register_restart_callback(self, callback: RestartCallback) -> None:
         self._restart_callback = callback
@@ -269,7 +272,10 @@ class PLCComSClient:
                 callbacks = self._diff_callbacks.get(var_lower)
                 if callbacks:
                     for cb in tuple(callbacks):
-                        cb(value_stripped)
+                        try:
+                            cb(value_stripped)
+                        except Exception:
+                            _LOGGER.exception("Value callback failed for %s: %r", var, cb)
 
             except Exception as e:
                 # PRIDANÉ: Logovanie chyby pripojenia
